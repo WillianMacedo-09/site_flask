@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block body %}
+<style>
+    .meupost { background-color: #eef1f8; border-radius: 4px; }
+    .meupost img.foto { width: 100%; max-width: 160px; height: auto; }
+    .meupost .btn-curso { font-size: 0.7rem; padding: 2px 4px; }
+</style>
+
+<div class="container mt-3">
+
+    <div class="row border mt-3 p-2 meupost">
+        <div class="col-12 col-md-4 col-lg-3">
+            <img src="{{ url_for('static', filename='fotos_perfil/{}'.format(post.autor.foto_perfil)) }}" class="rounded foto">
+
+            <div class="mt-1 mb-1">
+                <strong style="font-size: 0.85rem;">{{ post.autor.username }}</strong>
+            </div>
+
+            {% if post.autor.cursos %}
+            <div class="d-grid gap-1">
+                {% for curso in post.autor.cursos.split(';') if curso %}
+                <button type="button" class="btn btn-success btn-curso opacity-75" disabled>{{ curso }}</button>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-12 col-md-8 col-lg-9">
+            <a style="text-decoration: none" href="{{ url_for('exibir_post', post_id=post.id) }}">
+                <h4 class="mb-1">{{ post.titulo }}</h4>
+            </a>
+            <small class="text-muted" style="font-size: 15px">
+                Data de Criação: {{ post.data_criacao.strftime('%d/%m/%Y') }}
+                {% if form %}
+                - <a href="#form_editarpost">Editar Post</a>
+                - <a class="text-danger" href="#" data-bs-toggle="modal" data-bs-target="#ExcluirPost">Excluir Post</a>
+                {% endif %}
+            </small>
+
+            <p class="mb-0 mt-2" style="font-size: 0.85rem;">{{ post.corpo }}</p>
+        </div>
+    </div>
+</div>
+
+{% if form %}
+<div class="container mt-4">
+  <div class="col-md-6">
+    <form method="POST" action="" id="form_editarpost" class="border p-4">
+      {{ form.csrf_token }}
+      <legend>Editar Post</legend>
+
+      <div class="mb-3">
+        {{ form.titulo.label(class="form-label") }}
+        {{ form.titulo(class="form-control") }}
+        {% for erro in form.titulo.errors %}
+          <small class="text-danger">{{ erro }}</small>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.corpo.label(class="form-label") }}
+        {{ form.corpo(class="form-control", rows=5) }}
+        {% for erro in form.corpo.errors %}
+          <small class="text-danger">{{ erro }}</small>
+        {% endfor %}
+      </div>
+
+      {{ form.botao_submit(class="btn btn-primary") }}
+    </form>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="ExcluirPost" tabindex="-1" aria-labelledby="tituloModalExcluir" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tituloModalExcluir">Excluir Post</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Você quer realmente excluir esse post? (Essa ação não pode ser desfeita)
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <form method="POST" action="{{ url_for('excluir_post', post_id=post.id) }}">
+        {{ form.csrf_token }}
+        <button type="submit" class="btn btn-danger">Excluir Post</button>
+         </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'perfil.html' %}
+
+{% block form_editar_perfil %}
+<form method="POST" action="" class="border p-4 w-100" enctype="multipart/form-data">
+  {{ form_editarperfil.csrf_token }}
+  <legend>Editar Perfil</legend>
+
+  <div class="mb-3">
+    {{ form_editarperfil.username.label(class="form-label") }}
+    {{ form_editarperfil.username(class="form-control") }}
+    {% for erro in form_editarperfil.username.errors %}
+      <small class="text-danger">{{ erro }}</small>
+    {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form_editarperfil.email.label(class="form-label") }}
+    {{ form_editarperfil.email(class="form-control") }}
+    {% for erro in form_editarperfil.email.errors %}
+      <small class="text-danger">{{ erro }}</small>
+    {% endfor %}
+  </div>
+
+  <div class="mb-3">
+    {{ form_editarperfil.foto_perfil.label(class="form-label") }}
+    {{ form_editarperfil.foto_perfil(class="form-control") }}
+    {% for erro in form_editarperfil.foto_perfil.errors %}
+      <small class="text-danger">{{ erro }}</small>
+    {% endfor %}
+  </div>
+ <p>Cursos</p>
+{% for campo in form_editarperfil %}
+  {% if 'curso_' in campo.name %}
+    <div class="form-check mb-3">
+      {{ campo(class="form-check-input") }}
+      {{ campo.label(class="form-check-label") }}
+    </div>
+  {% endif %}
+{% endfor %}
+  {{ form_editarperfil.botao_submit_editarperfil(class="btn btn-primary") }}
+</form>
+{% endblock %}

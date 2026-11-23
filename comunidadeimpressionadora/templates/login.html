@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container mt-5">
+  <div class="row">
+
+    <!-- LOGIN -->
+    <div class="col-md-6">
+      <form method="POST" action="" class="border p-4">
+        {{ form_login.csrf_token }}
+        <legend>Faça Login</legend>
+
+        <div class="mb-3">
+          {{ form_login.email.label(class="form-label") }}
+          {{ form_login.email(class="form-control") }}
+          {% for erro in form_login.email.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form_login.senha.label(class="form-label") }}
+          {{ form_login.senha(class="form-control") }}
+          {% for erro in form_login.senha.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form_login.lembrar_dados(class="form-check-input") }}
+          {{ form_login.lembrar_dados.label(class="form-check-label") }}
+        </div>
+
+        {{ form_login.botao_submit_login(class="btn btn-primary") }}
+      </form>
+    </div>
+
+    <!-- CRIAR CONTA -->
+    <div class="col-md-6">
+      <form method="POST" action="" class="border p-4">
+        {{ form_criarconta.csrf_token }}
+        <legend>Crie sua Conta</legend>
+
+        <div class="mb-3">
+          {{ form_criarconta.username.label(class="form-label") }}
+          {{ form_criarconta.username(class="form-control") }}
+          {% for erro in form_criarconta.username.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form_criarconta.email.label(class="form-label") }}
+          {{ form_criarconta.email(class="form-control") }}
+          {% for erro in form_criarconta.email.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form_criarconta.senha.label(class="form-label") }}
+          {{ form_criarconta.senha(class="form-control") }}
+          {% for erro in form_criarconta.senha.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form_criarconta.confirmacao_senha.label(class="form-label") }}
+          {{ form_criarconta.confirmacao_senha(class="form-control") }}
+          {% for erro in form_criarconta.confirmacao_senha.errors %}
+            <small class="text-danger">{{ erro }}</small>
+          {% endfor %}
+        </div>
+
+        {{ form_criarconta.botao_submit_criarconta(class="btn btn-primary") }}
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

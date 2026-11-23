@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block body %}
+<style>
+    body { background-color: #eef1f6; }
+    .meupost { background-color: #fff; border-radius: 8px; }
+    .meupost img { width: 120px; height: 120px; object-fit: cover; }
+    .perfil { width: 120px; }
+</style>
+
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1 style="color:orange">Comunidade Impressionadora</h1>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('criar_post') }}" class="btn btn-warning">Criar Post</a>
+        {% endif %}
+    </div>
+    <h2>Testando meu novo site</h2>
+    <hr>
+    {% for post in posts %}
+    <div class="row border shadow-sm mt-3 p-2 meupost">
+        <div class="col-12 col-md-4 col-lg-3 border-end">
+            <div class="perfil">
+                <img src="{{ url_for('static', filename='fotos_perfil/{}'.format(post.autor.foto_perfil)) }}" class="rounded">
+
+                <div class="mt-1">
+                    <strong>{{ post.autor.username }}</strong>
+                </div>
+
+                {% if post.autor.cursos %}
+                <div class="d-grid gap-1 mt-2 mb-1">
+                    {% for curso in post.autor.cursos.split(';') if curso %}
+                    <button type="button" class="btn btn-success btn-sm py-0 opacity-75" style="font-size: 0.75rem;" disabled>{{ curso }}</button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-12 col-md-8 col-lg-9">
+            <a href="{{ url_for('exibir_post', post_id=post.id) }}" style="text-decoration: none">
+                <h4 class="mb-1">{{ post.titulo }}</h4>
+            </a>
+            <p class="mb-0">{{ post.corpo }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

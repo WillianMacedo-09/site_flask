@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container mt-5 d-flex justify-content-center">
+  <div style="width: 100%; max-width: 450px;">
+
+    <!-- Card do perfil -->
+    <div class="card p-3">
+      <div class="d-flex align-items-center">
+
+        <div class="image pe-2">
+          <img src="{{ foto_perfil }}" alt="Foto de perfil">
+        </div>
+
+        <div class="ml-3 w-100">
+          <h4 class="mb-0 mt-0">{{ current_user.username }}</h4>
+          <span>{{ current_user.email }}</span>
+
+          {# Lista de cursos (vazia se não houver) #}
+          {% if current_user.cursos and 'Não Informado' not in current_user.cursos %}
+            {% set lista_cursos = current_user.cursos.split(';') | select | list %}
+          {% else %}
+            {% set lista_cursos = [] %}
+          {% endif %}
+
+          <div class="p-2 mt-2 bg-primary d-flex justify-content-between rounded text-white stats">
+            <div class="d-flex flex-column">
+              <span class="articles">Cursos</span>
+              <span class="number1">{{ lista_cursos | length }}</span>
+            </div>
+            <div class="d-flex flex-column">
+              <span class="rating">Posts</span>
+              <span class="number3">{{ current_user.posts | length }}</span>
+            </div>
+          </div>
+
+          <div class="button mt-2 d-flex flex-row align-items-center">
+            <a href="{{ url_for('editar_perfil') }}" class="btn btn-sm btn-outline-primary w-100">Editar Perfil</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção de cursos -->
+      {% if lista_cursos %}
+      <div class="mt-3 text-center">
+        <h6 class="fw-bold mb-2">Cursos</h6>
+        <div class="d-flex flex-wrap justify-content-center gap-1">
+          {% for curso in lista_cursos %}
+            <button type="button" class="btn btn-success btn-sm" disabled>{{ curso }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- Formulário logo abaixo, com a mesma largura do card -->
+    <div class="mt-3">
+      {% block form_editar_perfil %}
+      {% endblock %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
