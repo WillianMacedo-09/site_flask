@@ -96,5 +96,8 @@ comunidade-impressionadora/
 | Post | Visualização de um post |
 | Usuários | Lista de usuários da comunidade |
 | Contato | Formulário/informações de contato |
+## Autor 
 
+Willian
+https://github.com/WillianMacedo-09
 
