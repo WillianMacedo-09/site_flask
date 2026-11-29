@@ -1,4 +1,4 @@
-# Comunidade Impressionadora
+# Comunidade
 
 Site de comunidade desenvolvido com **Flask**, onde usuários podem criar uma conta, fazer login, editar o perfil e publicar posts.
 
